@@ -1,0 +1,41 @@
+M.A.N.D.O. | Resilience at KPMG | Narration Script (Ryan Neural, ~5 min)
+
+[00]
+M.A.N.D.O. presents: Resilience at KPMG. Real standards. Real applications. Real recovery.
+
+[01]
+When something breaks in Azure, who recovers what? Microsoft runs the cloud. One Platform recovers KPMG's core services, like Active Directory, DNS, firewalls, and network connectivity. Your application's own components, such as virtual machines, Key Vault, storage, and application gateways, sit outside that plan. Their recovery belongs in your application's runbook. And the One Platform plan doesn't cover failing over to another geography.
+
+[02]
+Okay, quick question. What makes an application resilient? Two servers? A backup? A shiny Azure dashboard? Nice try! But resilience takes a little more than that. Rule number one: Know your Recovery Priority. Every application has its own requirements. Don't assume they're all the same. Rule two: Design for failure. Compute, network, data, geography. If something breaks, what's the recovery plan? Rule three: Find the hidden dependencies. Because recovering your web server won't help much if your database is still unavailable. Oops. There goes the application! And rule four: Automate where required, monitor continuously, and test regularly. Remember, a recovery plan is useful. A recovery plan that actually works? Even better!
+
+[03]
+Recovery Priority runs from RP-0 to RP-4. RP-0 and RP-1 have the strictest requirements for redundancy, dependency checks, and cross-region recovery. The service-agnostic standards mark each one Must, Should, Could, or Will Not at every level. Always assess against the application's approved RP, never an RP-1 default.
+
+[04]
+Seven standards apply to every service. Back up data across regions. Retry with exponential backoff. Use health checks and self-healing. Keep secrets in secure vaults. Remove single points of failure. Validate dependencies. And fail over across regions where criticality requires it.
+
+[05]
+KPMG describes five recovery patterns: active-active, hot standby, warm standby, pilot light, and backup and restore. The minimums are a cross-region warm standby for RP-0, cross-region pilot light for RP-1, and backup and restore across availability zones for RP-2. Our own platform shows the range. Active Directory runs active-active across East US, West Europe, and Southeast Asia. The Squid proxy fails over with a manual DNS change. And Entra ID relies on Microsoft's failover.
+
+[06]
+Case one: KPMG Digital Responder. Score: Red. Production runs only in West Europe, with no DR footprint, no replication to another region, and no recovery automation. If West Europe goes down, there's nowhere to fail over. The biggest gap is replication to a second region.
+
+[07]
+Case two: KPMG Independence Checkpoint. Score: Orange. Its primary region is West Europe, with resources in North Europe and Central US. There's a DR-marked workload and a replication signal, but neither is clearly tied to the application. The DR side is missing layers that production has. Recovery capacity and automation weren't evidenced, so the end-to-end recovery path is undetermined.
+
+[08]
+For virtual machines, check zones or availability sets, backups, and Site Recovery. For SQL, check the tier, zone redundancy, geo-replication or failover groups, and retention. The SQL standard also sets recovery capacity: one hundred percent for RP-0, at least eighty for RP-1, and at least fifty for RP-2.
+
+[09]
+What counts as evidence? Regions and zones. Dependencies like Entra ID, DNS, firewalls, private endpoints, and key management. Backup scope, retention, and restore steps. Infrastructure as code. And reserved capacity where it could block recovery. We need proof the configured recovery works, not a description of what the service can do.
+
+[10]
+SaaS isn't exempt. Collect the vendor's DR evidence: test recency, scope, and whether recovery targets were met. But vendor evidence doesn't validate KPMG's own configuration, identity, integrations, or data exports.
+
+[11]
+Before a full interruption test, an application needs a successful Architectural Resilience Assessment. Gaps that can't be fixed first need an approved risk treatment and target date. M.A.N.D.O. assessments help find those gaps and recommend fixes. Testing teams run the tests.
+
+[12]
+Start with the approved RP. Separate what's designed, what's observed, and what's proven. Escalate missing evidence to application and architecture owners. Right application. Right requirements. Real recovery. That's resilience at KPMG.
+
